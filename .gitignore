@@ -1,0 +1,13 @@
+# macOS / Python / Jupyter
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+
+# Raw data (download from the dataset websites)
+data/folder_with_raw_data/
+
+# Files over GitHub's 100 MB limit
+data/cic_ids_2017_subsets.pbz2
+
+# Experiment outputs (created when the notebooks run)
+Experiments*/
