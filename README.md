@@ -98,21 +98,9 @@ Each step reads the output of the previous step from `Experiments N/<dataset>/`.
 | Westermo | network segment | 3 |
 | 5G-NIDD | protocol | 3 |
 
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@inproceedings{markovic26ecml,
-  title={{Decentralized Federated Random Forests for Network Intrusion Detection}},
-  author={Markovic, Tijana and Vannella, Filippo and Diego, Ferran and Elbamby, Mohammed and Alvare, Francisco and Kanta, Aikaterini},
-  booktitle={European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (ECML PKDD)},
-  year={2026},
-  organization={Springer}
-}
-```
-
 ## Related work
+
+Markovic, T., Vannella, F., Diego, F., Elbamby, M., Alvare, F., & Kanta, A. (2026). Decentralized Federated Random Forests for Network Intrusion Detection. *European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (ECML PKDD)*. Springer.
 
 Markovic, T., Leon, M., Buffoni, D., & Punnekkat, S. (2022). [Random forest based on federated learning for intrusion detection](https://link.springer.com/chapter/10.1007/978-3-031-08333-4_11). *AIAI 2022*, 132–144.
 
