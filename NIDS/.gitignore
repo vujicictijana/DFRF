@@ -7,4 +7,11 @@ Experiments*/**
 !Experiments*/**/*.png
 
 # Split and clients (created by ImportPreviousResults / DataPreparation; CIC-IDS-2017 is > 100 MB)
-data/*.pbz2
+data/*_split.pbz2
+data/*_clients.pbz2
+
+# Raw data (download from the dataset websites)
+data/folder_with_raw_data/
+
+# Pre-processed CIC-IDS-2017 is over GitHub's 100 MB limit (create it with data/CIC-IDS-2017.ipynb)
+data/cic_ids_2017_subsets.pbz2

@@ -29,7 +29,7 @@ NO_RUNS = 5
 
 PROBLEM = "AD"                              # attack detection (normal = 0, attack = 1)
 
-RAW_DATA_DIR = os.path.join("..", "data")   # <dataset>_subsets.pbz2 from the data/ notebooks
+RAW_DATA_DIR = "data"                       # <dataset>_subsets.pbz2 from the pre-processing notebooks in data/
 DATA_DIR = "data"                           # fixed split and clients (created by DataPreparation)
 EXP_DIR = {
     1: "Experiments 1",

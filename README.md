@@ -12,8 +12,8 @@ Both approaches are evaluated against a centralized RF trained on all pooled dat
 ```
 ├── RandomForest.py      # Core library: RF, metrics, merging methods
 ├── NIDS/                # Experiments 1–4 on the six intrusion detection datasets
-├── Synthetic_Toy/       # Experiments 1–4 on synthetic and toy datasets, with different numbers of clients
-├── data/                # Pre-processing of the intrusion detection datasets (used by NIDS/)
+│   └── data/            #   pre-processing notebooks and pre-processed data
+├── Synthetic_Toy/       # Experiments 1–4 on synthetic and standard datasets, with different numbers of clients
 └── old/                 # Earlier notebooks with manual parameters (kept for reference)
 ```
 
@@ -46,24 +46,49 @@ pip install numpy pandas scikit-learn matplotlib pyenchant jupyter
 
 `pyenchant` needs the Enchant system library (`brew install enchant` on macOS). It is only used by an unused experimental method, so you can also comment out `import enchant` in `RandomForest.py`.
 
-## Data
+## Datasets
 
-The pre-processing notebooks are in `data/` (run them from `data/`). They create `data/<dataset>_subsets.pbz2`, which are the input of `NIDS/`. The files for KDD, NSL-KDD, UNSW-NB15, Westermo and 5G-NIDD are included.
+The datasets are binary (class 0 vs. class 1) and are split into three groups, as in the paper. Every dataset gets one fixed 70 / 10 / 20 % train / validation / test split.
+
+### Synthetic datasets (`Synthetic_Toy/`)
+
+Generated with scikit-learn `make_classification` (20 features, 2 informative, 2 redundant). The data is divided among $K$ clients randomly, in equal and stratified parts.
+
+| Dataset | Instances | Features | Clients $K$ | % positive |
+|---|---|---|---|---|
+| Small balance | 5 000 | 20 | 2, 5, 10 | 50 |
+| Small imbalance | 5 000 | 20 | 2, 5, 10 | 30 |
+| Big balance | 50 000 | 20 | 2, 5, 10, 20, 50 | 50 |
+| Big imbalance | 50 000 | 20 | 2, 5, 10, 20, 50 | 30 |
+
+### Standard datasets (`Synthetic_Toy/`)
+
+Divided among $K$ clients in the same way as the synthetic datasets. Spambase and Adult are downloaded from OpenML the first time `Synthetic_Toy/DataPreparation` runs.
+
+| Dataset | Positive class | Instances | Features | Clients $K$ | % positive |
+|---|---|---|---|---|---|
+| Breast Cancer | malignant | 569 | 30 | 2, 3 | 37.3 |
+| Spambase | spam | 4 601 | 57 | 2, 5, 10 | 39.4 |
+| Adult | income > 50K | 48 842 | 14 (95 after one-hot encoding) | 2, 5, 10, 20 | 23.9 |
+
+### Network intrusion detection (NIDS) datasets (`NIDS/`)
+
+Attack detection: normal traffic is class 0 and every attack is class 1. The clients are defined by the value of one feature, so their data distributions are different (non-IID).
+
+| Dataset | Clients defined by | No. of clients | % attacks |
+|---|---|---|---|
+| KDD99 | protocol | 3 | 80.3 |
+| NSL-KDD | protocol | 3 | 46.4 |
+| UNSW-NB15 | service | 6 | 53.7 |
+| CIC-IDS-2017 | destination port | 14 | 25.9 |
+| Westermo | network segment | 3 | 24.6 |
+| 5G-NIDD | protocol | 3 | 60.9 |
+
+The pre-processing notebooks are in `NIDS/data/` (run them from that folder). They create `NIDS/data/<dataset>_subsets.pbz2`, which are the input of the NIDS experiments. The files for KDD99, NSL-KDD, UNSW-NB15, Westermo and 5G-NIDD are included.
 
 **Not included in the repository** (too large for GitHub):
-- `data/cic_ids_2017_subsets.pbz2`: create it by running `data/CIC-IDS-2017.ipynb`.
-- `data/folder_with_raw_data/`: download the raw datasets from their official websites and put the CSV files in this folder before running the pre-processing notebooks.
-
-## Datasets and client split
-
-| Dataset | Clients defined by | No. of clients |
-|---|---|---|
-| KDD | protocol | 3 |
-| NSL-KDD | protocol | 3 |
-| UNSW-NB15 | service | 6 |
-| CIC-IDS-2017 | destination port | 14 |
-| Westermo | network segment | 3 |
-| 5G-NIDD | protocol | 3 |
+- `NIDS/data/cic_ids_2017_subsets.pbz2`: create it by running `NIDS/data/CIC-IDS-2017.ipynb`.
+- `NIDS/data/folder_with_raw_data/`: download the raw datasets from their official websites and put the CSV files in this folder before running the pre-processing notebooks.
 
 ## Related work
 

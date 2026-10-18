@@ -3,11 +3,5 @@
 __pycache__/
 .ipynb_checkpoints/
 
-# Raw data (download from the dataset websites)
-data/folder_with_raw_data/
-
-# Files over GitHub's 100 MB limit
-data/cic_ids_2017_subsets.pbz2
-
 # Experiment outputs in this folder (Synthetic_Toy/ and NIDS/ have their own rules)
 /Experiments*/

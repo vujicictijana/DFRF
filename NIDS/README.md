@@ -13,11 +13,13 @@ The four experiments for attack detection (normal vs. attack) on the six NIDS da
 | `westermo` | network segment | 3 |
 | `5G-NIDD` | protocol | 3 |
 
-The pre-processed data comes from `../data/<dataset>_subsets.pbz2`, created by the notebooks in `../data/`. Datasets and settings are in `common.py`.
+The pre-processed data is in `data/<dataset>_subsets.pbz2`, created by the pre-processing notebooks in `data/` (run them from that folder; the raw CSV files go to `data/folder_with_raw_data/`). Datasets and settings are in `common.py`.
 
 ## Files
 
 ```
+├── data/                             # Pre-processing notebooks (KDD.ipynb, …), <dataset>_subsets.pbz2,
+│                                     #   and the fixed split and clients (<dataset>_split / _clients.pbz2)
 ├── common.py                         # Settings (datasets, runs, paths) and helper functions
 ├── RandomForest.py                   # Same as in the IDS experiments (unchanged)
 ├── ImportPreviousResults.ipynb       # One-time import of the earlier results from ../../RF_FL-main
