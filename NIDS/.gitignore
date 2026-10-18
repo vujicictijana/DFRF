@@ -5,6 +5,7 @@ Experiments*/**
 !Experiments*/**/summary*.csv
 !Experiments*/**/best_params.csv
 !Experiments*/**/*.png
+!Experiments*/**/*.tex
 
 # Split and clients (created by ImportPreviousResults / DataPreparation; CIC-IDS-2017 is > 100 MB)
 data/*_split.pbz2

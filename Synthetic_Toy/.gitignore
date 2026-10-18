@@ -5,6 +5,7 @@ Experiments*/**
 !Experiments*/**/summary*.csv
 !Experiments*/**/best_params.csv
 !Experiments*/**/*.png
+!Experiments*/**/*.tex
 
 # OpenML download cache (the prepared data in data/*.pbz2 IS uploaded)
 data/openml_cache/
