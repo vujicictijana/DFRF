@@ -1,0 +1,97 @@
+% Exp. 4 (nids datasets): validation accuracy per merging step (mean +- std over runs and merging methods)
+% Needs \usepgfplotslibrary{groupplots,fillbetween} and \usetikzlibrary{calc}
+\definecolor{ord41}{HTML}{3B5BDB}
+\definecolor{ord42}{HTML}{2F9E44}
+\definecolor{ord43}{HTML}{F03E3E}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 2, horizontal sep=1.05cm, vertical sep=1.25cm},
+  scale only axis, width=2.8cm, height=1.6cm,
+  title style={font=\small\bfseries, align=center, yshift=-0.5ex},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  grid=major, grid style={black!10}, tick align=outside,
+  legend style={font=\small, draw=black!30, legend columns=3,
+                /tikz/every even column/.append style={column sep=0.25cm}},
+]
+\nextgroupplot[title={(i) KDD99}, xmin=1, xmax=3, xtick={1,2,3}, ylabel={Accuracy (\%)}, legend to name=exp4legendnids]
+\addplot[name path=unids041, draw=none, forget plot] coordinates {(1,83.4328) (2,99.0227) (3,99.2872)};
+\addplot[name path=lnids041, draw=none, forget plot] coordinates {(1,82.5193) (2,98.4784) (3,99.0879)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids041 and lnids041];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,82.9760) (2,98.7506) (3,99.1876)};
+\addplot[name path=unids042, draw=none, forget plot] coordinates {(1,83.4328) (2,99.0227) (3,99.2872)};
+\addplot[name path=lnids042, draw=none, forget plot] coordinates {(1,82.5193) (2,98.4784) (3,99.0879)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids042 and lnids042];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,82.9760) (2,98.7506) (3,99.1876)};
+\addplot[name path=unids043, draw=none, forget plot] coordinates {(1,42.1446) (2,99.0227) (3,99.2872)};
+\addplot[name path=lnids043, draw=none, forget plot] coordinates {(1,41.8745) (2,98.4784) (3,99.0879)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids043 and lnids043];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,42.0096) (2,98.7506) (3,99.1876)};
+\legend{Training-size ordering, Positive-class-ratio ordering, Random ordering}
+\nextgroupplot[title={(ii) NSL-KDD}, xmin=1, xmax=3, xtick={1,2,3}]
+\addplot[name path=unids141, draw=none, forget plot] coordinates {(1,92.4084) (2,93.0473) (3,93.6866)};
+\addplot[name path=lnids141, draw=none, forget plot] coordinates {(1,92.2146) (2,92.8369) (3,92.8649)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids141 and lnids141];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,92.3115) (2,92.9421) (3,93.2757)};
+\addplot[name path=unids142, draw=none, forget plot] coordinates {(1,49.6480) (2,93.0473) (3,93.3346)};
+\addplot[name path=lnids142, draw=none, forget plot] coordinates {(1,35.4161) (2,92.8369) (3,92.8777)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids142 and lnids142];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,42.5320) (2,92.9421) (3,93.1061)};
+\addplot[name path=unids143, draw=none, forget plot] coordinates {(1,92.4084) (2,93.0473) (3,93.3346)};
+\addplot[name path=lnids143, draw=none, forget plot] coordinates {(1,92.2146) (2,92.8369) (3,92.8777)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids143 and lnids143];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,92.3115) (2,92.9421) (3,93.1061)};
+\nextgroupplot[title={(iii) UNSW-NB15}, xmin=1, xmax=6, xtick={1,2,3,4,5,6}]
+\addplot[name path=unids241, draw=none, forget plot] coordinates {(1,79.0244) (2,92.4976) (3,95.8681) (4,95.8681) (5,93.8192) (6,93.8213)};
+\addplot[name path=lnids241, draw=none, forget plot] coordinates {(1,78.6783) (2,83.8412) (3,94.2445) (4,94.2445) (5,91.6738) (6,91.6742)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids241 and lnids241];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,78.8514) (2,88.1694) (3,95.0563) (4,95.0563) (5,92.7465) (6,92.7477)};
+\addplot[name path=unids242, draw=none, forget plot] coordinates {(1,75.3003) (2,75.3003) (3,86.9738) (4,87.9536) (5,93.9171) (6,93.9375)};
+\addplot[name path=lnids242, draw=none, forget plot] coordinates {(1,75.3003) (2,75.3003) (3,85.1383) (4,85.7251) (5,92.0514) (6,92.0861)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids242 and lnids242];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,75.3003) (2,75.3003) (3,86.0561) (4,86.8393) (5,92.9842) (6,93.0118)};
+\addplot[name path=unids243, draw=none, forget plot] coordinates {(1,61.6900) (2,75.3003) (3,86.9738) (4,87.9536) (5,93.9171) (6,93.9375)};
+\addplot[name path=lnids243, draw=none, forget plot] coordinates {(1,36.1128) (2,75.3003) (3,85.1383) (4,85.7251) (5,92.0514) (6,92.0861)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids243 and lnids243];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,48.9014) (2,75.3003) (3,86.0561) (4,86.8393) (5,92.9842) (6,93.0118)};
+\nextgroupplot[title={(iv) CIC-IDS-2017}, xmin=1, xmax=14, xtick={1,5,10}, ylabel={Accuracy (\%)}, xlabel={Client merging step}]
+\addplot[name path=unids341, draw=none, forget plot] coordinates {(1,59.3516) (2,98.5256) (3,98.4709) (4,98.4793) (5,98.4683) (6,98.4683) (7,98.4675) (8,98.4675) (9,98.4675) (10,98.4675) (11,98.4675) (12,98.4675) (13,98.4675) (14,98.4694)};
+\addplot[name path=lnids341, draw=none, forget plot] coordinates {(1,59.3516) (2,98.0126) (3,98.2557) (4,98.2360) (5,98.2327) (6,98.2327) (7,98.2471) (8,98.2471) (9,98.2471) (10,98.2471) (11,98.2471) (12,98.2471) (13,98.2471) (14,98.2307)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids341 and lnids341];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,59.3516) (2,98.2691) (3,98.3633) (4,98.3577) (5,98.3505) (6,98.3505) (7,98.3573) (8,98.3573) (9,98.3573) (10,98.3573) (11,98.3573) (12,98.3573) (13,98.3573) (14,98.3501)};
+\addplot[name path=unids342, draw=none, forget plot] coordinates {(1,92.9120) (2,98.5256) (3,98.4723) (4,98.4723) (5,98.4790) (6,98.4728) (7,98.4728) (8,98.4728) (9,98.4765) (10,98.4727) (11,98.4675) (12,98.4675) (13,98.4675) (14,98.6003)};
+\addplot[name path=lnids342, draw=none, forget plot] coordinates {(1,92.5269) (2,98.0126) (3,98.1430) (4,98.1430) (5,98.1444) (6,98.1467) (7,98.1467) (8,98.1467) (9,98.1599) (10,98.1456) (11,98.2471) (12,98.2471) (13,98.2471) (14,98.2235)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids342 and lnids342];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,92.7194) (2,98.2691) (3,98.3076) (4,98.3076) (5,98.3117) (6,98.3097) (7,98.3097) (8,98.3097) (9,98.3182) (10,98.3091) (11,98.3573) (12,98.3573) (13,98.3573) (14,98.4119)};
+\addplot[name path=unids343, draw=none, forget plot] coordinates {(1,74.3063) (2,74.3420) (3,74.4110) (4,74.4110) (5,77.4894) (6,80.8301) (7,82.1534) (8,82.6471) (9,81.1326) (10,98.5256) (11,98.4675) (12,98.4675) (13,98.4817) (14,98.4675)};
+\addplot[name path=lnids343, draw=none, forget plot] coordinates {(1,74.3063) (2,74.3296) (3,74.3262) (4,74.3262) (5,74.5680) (6,75.1850) (7,75.6562) (8,75.8012) (9,75.3426) (10,98.0126) (11,98.2471) (12,98.2471) (13,98.2516) (14,98.2471)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids343 and lnids343];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,74.3063) (2,74.3358) (3,74.3686) (4,74.3686) (5,76.0287) (6,78.0076) (7,78.9048) (8,79.2242) (9,78.2376) (10,98.2691) (11,98.3573) (12,98.3573) (13,98.3667) (14,98.3573)};
+\nextgroupplot[title={(v) Westermo}, xmin=1, xmax=3, xtick={1,2,3}, xlabel={Client merging step}]
+\addplot[name path=unids441, draw=none, forget plot] coordinates {(1,85.9584) (2,86.5163) (3,87.0861)};
+\addplot[name path=lnids441, draw=none, forget plot] coordinates {(1,85.4619) (2,86.3676) (3,86.3034)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids441 and lnids441];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,85.7102) (2,86.4419) (3,86.6948)};
+\addplot[name path=unids442, draw=none, forget plot] coordinates {(1,84.5770) (2,86.5163) (3,87.5667)};
+\addplot[name path=lnids442, draw=none, forget plot] coordinates {(1,81.8690) (2,86.3676) (3,86.8342)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids442 and lnids442];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,83.2230) (2,86.4419) (3,87.2004)};
+\addplot[name path=unids443, draw=none, forget plot] coordinates {(1,84.5770) (2,86.5163) (3,87.0861)};
+\addplot[name path=lnids443, draw=none, forget plot] coordinates {(1,81.8690) (2,86.3676) (3,86.3034)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids443 and lnids443];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,83.2230) (2,86.4419) (3,86.6948)};
+\nextgroupplot[title={(vi) 5G-NIDD}, xmin=1, xmax=3, xtick={1,2,3}, xlabel={Client merging step}]
+\addplot[name path=unids541, draw=none, forget plot] coordinates {(1,83.9313) (2,95.2391) (3,96.5111)};
+\addplot[name path=lnids541, draw=none, forget plot] coordinates {(1,81.7546) (2,91.3628) (3,92.7445)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids541 and lnids541];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,82.8430) (2,93.3010) (3,94.6278)};
+\addplot[name path=unids542, draw=none, forget plot] coordinates {(1,74.8908) (2,95.2391) (3,96.5111)};
+\addplot[name path=lnids542, draw=none, forget plot] coordinates {(1,74.8901) (2,91.3628) (3,92.7445)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids542 and lnids542];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,74.8905) (2,93.3010) (3,94.6278)};
+\addplot[name path=unids543, draw=none, forget plot] coordinates {(1,74.8908) (2,93.9114) (3,95.8981)};
+\addplot[name path=lnids543, draw=none, forget plot] coordinates {(1,74.8901) (2,80.9713) (3,92.1076)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids543 and lnids543];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,74.8905) (2,87.4413) (3,94.0028)};
+\end{groupplot}
+\node[anchor=south, yshift=0.6cm] at ($(group c1r1.north)!0.5!(group c3r1.north)$) {\pgfplotslegendfromname{exp4legendnids}};
+\end{tikzpicture}
