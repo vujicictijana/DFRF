@@ -1,6 +1,11 @@
-# Random Forest in a Federated Learning Framework for Network Attack Detection
+#  Federated Learning Framework Based on Random Forests
 
-Each client trains its own Random Forest (RF) on local data. The decision trees from these local models are then merged into a single global RF. The framework is evaluated on network attack detection (normal vs. attack) using six intrusion detection datasets (KDD, NSL-KDD, UNSW-NB15, CIC-IDS-2017, Westermo, 5G-NIDD), and on binary synthetic and benchmark datasets.
+Each client trains its own Random Forest (RF) on its local data, and only the trained decision trees are shared, never the raw data. The framework supports two ways of combining the local models into one global RF:
+
+- **Centralized federated RF (FRF):** a central server collects the trees from all clients and selects the best ones by validation accuracy, either from all trees together (`Global`) or from each client separately (`Per-RF`).
+- **Decentralized federated RF (DFRF):** there is no central server. The model is passed from peer to peer in a sequence. Each peer adds its own trees to the received model, keeps the best subset on its validation data, and forwards the result to the next peer.
+
+Both approaches are evaluated against a centralized RF trained on all pooled data and against local RFs trained on each client alone. The datasets are six network intrusion detection datasets (KDD99, NSL-KDD, UNSW-NB15, CIC-IDS-2017, Westermo and 5G-NIDD) for attack detection (normal vs. attack), plus binary synthetic and standard benchmark datasets.
 
 ## Repository structure
 
