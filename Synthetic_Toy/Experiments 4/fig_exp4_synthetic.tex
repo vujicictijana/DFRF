@@ -13,7 +13,7 @@
   legend style={font=\small, draw=black!30, legend columns=3,
                 /tikz/every even column/.append style={column sep=0.25cm}},
 ]
-\nextgroupplot[title={Small balance\\($K$ = 10)}, xmin=1, xmax=10, xtick={2,4,6,8,10}, ylabel={Accuracy (\%)}, xlabel={Client merging step}]
+\nextgroupplot[title={Small balance\\($K$ = 10)}, xmin=1, xmax=10, xtick={2,4,6,8,10}, ylabel={Accuracy (\%)}, xlabel={Client merging step}, legend to name=exp4legendsynthetic]
 \addplot[name path=usynthetic041, draw=none, forget plot] coordinates {(1,87.6159) (2,90.0397) (3,90.1821) (4,90.1829) (5,90.4261) (6,91.0797) (7,90.9309) (8,90.9900) (9,90.9633) (10,91.0379)};
 \addplot[name path=lsynthetic041, draw=none, forget plot] coordinates {(1,86.6241) (2,88.9203) (3,88.8179) (4,88.7371) (5,89.0139) (6,89.9603) (7,90.2691) (8,90.0900) (9,90.1967) (10,90.2421)};
 \addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=usynthetic041 and lsynthetic041];
@@ -26,6 +26,7 @@
 \addplot[name path=lsynthetic043, draw=none, forget plot] coordinates {(1,86.6779) (2,89.0082) (3,89.5091) (4,89.5571) (5,89.1256) (6,90.0695) (7,90.1171) (8,90.3742) (9,90.3742) (10,90.4900)};
 \addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=usynthetic043 and lsynthetic043];
 \addplot[ord43, line width=0.8pt, no markers] coordinates {(1,87.0800) (2,89.6200) (3,89.9400) (4,90.0200) (5,89.8600) (6,90.3800) (7,90.5800) (8,90.7200) (9,90.7200) (10,90.9400)};
+\legend{Training-size ordering, Positive-class-ratio ordering, Random ordering}
 \nextgroupplot[title={Small imbalance\\($K$ = 10)}, xmin=1, xmax=10, xtick={2,4,6,8,10}, xlabel={Client merging step}]
 \addplot[name path=usynthetic141, draw=none, forget plot] coordinates {(1,89.9151) (2,91.5008) (3,91.8621) (4,92.1807) (5,92.5008) (6,92.5497) (7,92.5129) (8,92.5025) (9,92.4695) (10,92.5546)};
 \addplot[name path=lsynthetic141, draw=none, forget plot] coordinates {(1,88.9649) (2,90.5392) (3,91.2979) (4,91.4593) (5,91.5392) (6,91.6103) (7,91.6871) (8,91.6575) (9,91.4905) (10,91.5654)};
@@ -66,4 +67,5 @@
 \addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=usynthetic343 and lsynthetic343];
 \addplot[ord43, line width=0.8pt, no markers] coordinates {(1,98.1120) (2,98.1120) (3,98.1240) (4,98.1460) (5,98.2240) (6,98.0120) (7,98.1980) (8,98.2680) (9,98.2060) (10,98.1740) (11,98.2680) (12,98.2520) (13,98.2640) (14,98.2720) (15,98.2740) (16,98.2740) (17,98.2600) (18,98.2620) (19,98.2700) (20,98.2700) (21,98.2800) (22,98.3100) (23,98.3280) (24,98.2360) (25,98.2360) (26,98.2520) (27,98.2720) (28,98.2560) (29,98.2580) (30,98.3000) (31,98.3300) (32,98.2540) (33,98.2800) (34,98.3360) (35,98.3360) (36,98.3380) (37,98.3000) (38,98.3060) (39,98.3260) (40,98.3160) (41,98.2940) (42,98.3120) (43,98.3140) (44,98.3100) (45,98.3080) (46,98.3060) (47,98.3100) (48,98.3180) (49,98.3180) (50,98.3220)};
 \end{groupplot}
+\node[anchor=south, yshift=1.05cm] at ($(group c1r1.north)!0.5!(group c4r1.north)$) {\pgfplotslegendfromname{exp4legendsynthetic}};
 \end{tikzpicture}
