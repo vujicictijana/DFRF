@@ -1,0 +1,10 @@
+# Experiment results: only the summary tables and plots are uploaded
+# (models, detailed results and logs stay local)
+Experiments*/**
+!Experiments*/**/
+!Experiments*/**/summary*.csv
+!Experiments*/**/best_params.csv
+!Experiments*/**/*.png
+
+# Split and clients (created by ImportPreviousResults / DataPreparation; CIC-IDS-2017 is > 100 MB)
+data/*.pbz2
