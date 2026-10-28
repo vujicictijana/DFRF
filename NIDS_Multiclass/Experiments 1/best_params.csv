@@ -1,0 +1,7 @@
+dataset,num_trees,criterion,ensemble_method,val_acc,test_acc,test_acc_std,test_f1,test_f1_std
+kdd,19,gini,SV,99.9688,99.9832,0.002,99.9832,0.002
+nsl_kdd,65,gini,SV,99.7786,99.7253,0.0119,99.7252,0.0119
+unsw_nb15,93,entropy,SV,89.2868,88.6989,0.0448,88.7871,0.0428
+cic_ids_2017,81,entropy,WV,99.8901,99.8883,0.0006,99.8867,0.0006
+westermo,87,entropy,WV,87.7903,86.6824,0.0184,80.9395,0.0085
+5G-NIDD,23,entropy,WV,98.0311,98.0173,0.0038,98.0172,0.0038

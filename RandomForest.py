@@ -660,6 +660,12 @@ class FederatedLearning:
             self.trees = merged_trees
             self.size = len(merged_trees)
 
+            # FIX (2026-10-28): recompute the validation statistics of the FINAL trees,
+            # so that the WV weights used on the test set belong to these trees.
+            # (Before, the statistics of the last evaluated subset were left over, the
+            # lengths did not match and the test prediction fell back to equal weights = SV.)
+            self.validate_decentralized(dataValidation, targetValidation)
+
             self.predict_decentralized(dataTesting, targetTesting)
 
             print(f"\nFINAL TEST ACCURACY ({method}): {self.statisticsRF.accuracy}")
@@ -681,12 +687,13 @@ class FederatedLearning:
 
         results = np.zeros((len(target), self.num_classes))
 
+        rows = np.arange(len(target))
+
         # -------------------- SV --------------------
         if self.ensemble_method == "SV":
 
             for i in range(self.size):
-                for j in range(len(self.statisticsTrees[i].prediction)):
-                    results[j, self.statisticsTrees[i].prediction[j]] += 1
+                results[rows, np.asarray(self.statisticsTrees[i].prediction, dtype=int)] += 1
 
         # -------------------- WV --------------------
         elif self.ensemble_method == "WV":
@@ -700,9 +707,7 @@ class FederatedLearning:
                 weights = np.ones(self.size)
 
             for i in range(self.size):
-                for j in range(len(self.statisticsTrees[i].prediction)):
-                    cls = self.statisticsTrees[i].prediction[j]
-                    results[j, cls] += weights[i]
+                results[rows, np.asarray(self.statisticsTrees[i].prediction, dtype=int)] += weights[i]
 
         prediction = np.argmax(results, axis=1)
         self.statisticsRF = Statistics(prediction, target, self.num_classes)
@@ -725,12 +730,13 @@ class FederatedLearning:
 
         results = np.zeros((len(target), self.num_classes))
 
+        rows = np.arange(len(target))
+
         # -------------------- SV --------------------
         if self.ensemble_method == "SV":
 
             for i in range(self.size):
-                for j in range(len(self.statisticsTreesValidation[i].prediction)):
-                    results[j, self.statisticsTreesValidation[i].prediction[j]] += 1
+                results[rows, np.asarray(self.statisticsTreesValidation[i].prediction, dtype=int)] += 1
 
         # -------------------- WV (stable version) --------------------
         elif self.ensemble_method == "WV":
@@ -741,9 +747,7 @@ class FederatedLearning:
             ])
 
             for i in range(self.size):
-                for j in range(len(self.statisticsTreesValidation[i].prediction)):
-                    cls = self.statisticsTreesValidation[i].prediction[j]
-                    results[j, cls] += weights[i]
+                results[rows, np.asarray(self.statisticsTreesValidation[i].prediction, dtype=int)] += weights[i]
 
         prediction = np.argmax(results, axis=1)
         self.statisticsRFValidation = Statistics(prediction, target, self.num_classes)

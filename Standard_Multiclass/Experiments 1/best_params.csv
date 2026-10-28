@@ -1,0 +1,4 @@
+dataset,num_trees,criterion,ensemble_method,val_acc,test_acc,test_acc_std,test_f1,test_f1_std
+iris,39,gini,SV,96.0,94.0,2.7889,93.9916,2.7939
+wine,11,gini,SV,100.0,100.0,0.0,100.0,0.0
+digits,65,entropy,WV,95.9777,93.6667,0.3622,93.6049,0.3751

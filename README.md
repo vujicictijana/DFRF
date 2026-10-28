@@ -5,7 +5,7 @@ Each client trains its own Random Forest (RF) on its local data, and only the tr
 - **Centralized federated RF (FRF):** a central server collects the trees from all clients and selects the best ones by validation accuracy, either from all trees together (`Global`) or from each client separately (`Per-RF`).
 - **Decentralized federated RF (DFRF):** there is no central server. The model is passed from peer to peer in a sequence. Each peer adds its own trees to the received model, keeps the best subset on its validation data, and forwards the result to the next peer.
 
-Both approaches are evaluated against a centralized RF trained on all pooled data and against local RFs trained on each client alone. The datasets are six network intrusion detection datasets (KDD99, NSL-KDD, UNSW-NB15, CIC-IDS-2017, Westermo and 5G-NIDD) for attack detection (normal vs. attack), plus binary synthetic and standard benchmark datasets.
+Both approaches are evaluated against a centralized RF trained on all pooled data and against local RFs trained on each client alone. The datasets are six network intrusion detection datasets (KDD99, NSL-KDD, UNSW-NB15, CIC-IDS-2017, Westermo and 5G-NIDD) for attack detection (normal vs. attack), plus binary synthetic and standard benchmark datasets, and standard multiclass datasets.
 
 ## Repository structure
 
@@ -13,11 +13,13 @@ Both approaches are evaluated against a centralized RF trained on all pooled dat
 ├── RandomForest.py      # Core library: RF, metrics, merging methods
 ├── NIDS/                # Experiments 1–4 on the six intrusion detection datasets
 │   └── data/            #   pre-processing notebooks and pre-processed data
+├── NIDS_Multiclass/     # The same NIDS experiments with the multiclass target (attack classification)
 ├── Synthetic_Toy/       # Experiments 1–4 on synthetic and standard datasets, with different numbers of clients
+├── Standard_Multiclass/ # Experiments 1–4 on standard multiclass datasets (Iris, Wine, Digits)
 └── old/                 # Earlier notebooks with manual parameters (kept for reference)
 ```
 
-`NIDS/` and `Synthetic_Toy/` each have their own README with instructions. In both folders, every notebook loops over all datasets, and Experiments 2–4 read the RF parameters from Experiment 1 automatically. Finished runs are skipped, so the notebooks can be stopped and restarted.
+`NIDS/`, `NIDS_Multiclass/`, `Synthetic_Toy/` and `Standard_Multiclass/` each have their own README with instructions. In all of them, every notebook loops over all datasets, and Experiments 2–4 read the RF parameters from Experiment 1 automatically. Finished runs are skipped, so the notebooks can be stopped and restarted.
 
 ### Main classes in `RandomForest.py`
 - `RandomForest`: an RF built from scikit-learn decision trees, with simple voting (`SV`) or weighted voting (`WV`).
@@ -25,7 +27,7 @@ Both approaches are evaluated against a centralized RF trained on all pooled dat
   - `mergeMethod1`–`4`: the four merging strategies (`S_DTs_A_All`, `S_DTs_WA_All`, `S_DTs_A`, `S_DTs_WA`).
   - `decentralized()`: merges clients one by one (used in Exp. 4).
 
-`NIDS/` and `Synthetic_Toy/` contain identical copies of `RandomForest.py`, so each folder runs on its own.
+`NIDS/`, `NIDS_Multiclass/`, `Synthetic_Toy/` and `Standard_Multiclass/` contain identical copies of `RandomForest.py`, so each folder runs on its own.
 
 ## The four experiments
 
@@ -48,7 +50,7 @@ pip install numpy pandas scikit-learn matplotlib pyenchant jupyter
 
 ## Datasets
 
-The datasets are binary (class 0 vs. class 1) and are split into three groups, as in the paper. Every dataset gets one fixed 70 / 10 / 20 % train / validation / test split.
+The datasets are split into four groups: three binary groups (class 0 vs. class 1), as in the paper, and a multiclass group. Every dataset gets one fixed 70 / 10 / 20 % train / validation / test split.
 
 ### Synthetic datasets (`Synthetic_Toy/`)
 
@@ -70,6 +72,16 @@ Divided among $K$ clients in the same way as the synthetic datasets. Spambase an
 | Breast Cancer | malignant | 569 | 30 | 2, 3 | 37.3 |
 | Spambase | spam | 4 601 | 57 | 2, 5, 10 | 39.4 |
 | Adult | income > 50K | 48 842 | 14 (95 after one-hot encoding) | 2, 5, 10, 20 | 23.9 |
+
+### Standard multiclass datasets (`Standard_Multiclass/`)
+
+From scikit-learn, divided among $K$ clients in the same way as the synthetic and standard datasets (the 70 / 10 / 20 % split is also stratified by class).
+
+| Dataset | Instances | Features | Classes | Clients $K$ |
+|---|---|---|---|---|
+| Iris | 150 | 4 | 3 | 2, 3 |
+| Wine | 178 | 13 | 3 | 2, 3 |
+| Digits | 1 797 | 64 | 10 | 2, 5, 10 |
 
 ### Network intrusion detection (NIDS) datasets (`NIDS/`)
 

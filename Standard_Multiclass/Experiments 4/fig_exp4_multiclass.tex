@@ -1,0 +1,56 @@
+% Exp. 4 (multiclass datasets): validation accuracy per merging step (mean +- std over runs and merging methods)
+% Needs \usepgfplotslibrary{groupplots,fillbetween} and \usetikzlibrary{calc}
+\definecolor{ord41}{HTML}{3B5BDB}
+\definecolor{ord42}{HTML}{2F9E44}
+\definecolor{ord43}{HTML}{F03E3E}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=1.05cm, vertical sep=1.8cm},
+  scale only axis, width=2.8cm, height=1.6cm,
+  title style={font=\small\bfseries, align=center, yshift=-0.5ex},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  grid=major, grid style={black!10}, tick align=outside,
+  legend style={font=\small, draw=black!30, legend columns=3,
+                /tikz/every even column/.append style={column sep=0.25cm}},
+]
+\nextgroupplot[title={Iris\\($K$ = 3)}, xmin=1, xmax=3, xtick={1,2,3}, ylabel={Accuracy (\%)}, xlabel={Client merging step}]
+\addplot[name path=umulticlass041, draw=none, forget plot] coordinates {(1,93.3333) (2,97.4026) (3,99.3508)};
+\addplot[name path=lmulticlass041, draw=none, forget plot] coordinates {(1,93.3333) (2,91.9307) (3,92.6492)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass041 and lmulticlass041];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,93.3333) (2,94.6667) (3,96.0000)};
+\addplot[name path=umulticlass042, draw=none, forget plot] coordinates {(1,93.3333) (2,97.4026) (3,99.3508)};
+\addplot[name path=lmulticlass042, draw=none, forget plot] coordinates {(1,93.3333) (2,91.9307) (3,92.6492)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass042 and lmulticlass042];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,93.3333) (2,94.6667) (3,96.0000)};
+\addplot[name path=umulticlass043, draw=none, forget plot] coordinates {(1,92.6842) (2,99.3508) (3,99.3508)};
+\addplot[name path=lmulticlass043, draw=none, forget plot] coordinates {(1,85.9825) (2,92.6492) (3,92.6492)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass043 and lmulticlass043];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,89.3333) (2,96.0000) (3,96.0000)};
+\nextgroupplot[title={Wine\\($K$ = 3)}, xmin=1, xmax=3, xtick={1,2,3}, xlabel={Client merging step}]
+\addplot[name path=umulticlass141, draw=none, forget plot] coordinates {(1,98.0494) (2,100.9453) (3,100.0000)};
+\addplot[name path=lmulticlass141, draw=none, forget plot] coordinates {(1,90.8395) (2,95.7213) (3,100.0000)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass141 and lmulticlass141];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,94.4444) (2,98.3333) (3,100.0000)};
+\addplot[name path=umulticlass142, draw=none, forget plot] coordinates {(1,94.3984) (2,101.1688) (3,101.1688)};
+\addplot[name path=lmulticlass142, draw=none, forget plot] coordinates {(1,78.9350) (2,96.6089) (3,96.6089)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass142 and lmulticlass142];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,86.6667) (2,98.8889) (3,98.8889)};
+\addplot[name path=umulticlass143, draw=none, forget plot] coordinates {(1,86.9239) (2,100.9453) (3,100.0000)};
+\addplot[name path=lmulticlass143, draw=none, forget plot] coordinates {(1,75.2984) (2,95.7213) (3,100.0000)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass143 and lmulticlass143];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,81.1111) (2,98.3333) (3,100.0000)};
+\nextgroupplot[title={Digits\\($K$ = 10)}, xmin=1, xmax=10, xtick={2,4,6,8,10}, xlabel={Client merging step}]
+\addplot[name path=umulticlass241, draw=none, forget plot] coordinates {(1,89.4099) (2,90.6620) (3,93.6048) (4,93.6357) (5,94.6244) (6,91.5463) (7,92.4477) (8,92.5742) (9,92.9668) (10,93.4070)};
+\addplot[name path=lmulticlass241, draw=none, forget plot] coordinates {(1,86.4560) (2,86.6564) (3,87.7360) (4,89.7163) (5,90.6270) (6,90.4649) (7,91.0160) (8,90.8895) (9,90.7204) (10,90.2802)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass241 and lmulticlass241];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,87.9330) (2,88.6592) (3,90.6704) (4,91.6760) (5,92.6257) (6,91.0056) (7,91.7318) (8,91.7318) (9,91.8436) (10,91.8436)};
+\addplot[name path=umulticlass242, draw=none, forget plot] coordinates {(1,87.6421) (2,89.9390) (3,94.3304) (4,93.9482) (5,93.5554) (6,93.8551) (7,94.0189) (8,95.3374) (9,95.3375) (10,93.6560)};
+\addplot[name path=lmulticlass242, draw=none, forget plot] coordinates {(1,84.8718) (2,87.4911) (3,88.7981) (4,90.7446) (5,89.6849) (6,89.7203) (7,90.4504) (8,91.8134) (9,90.4726) (10,91.7072)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass242 and lmulticlass242];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,86.2570) (2,88.7151) (3,91.5642) (4,92.3464) (5,91.6201) (6,91.7877) (7,92.2346) (8,93.5754) (9,92.9050) (10,92.6816)};
+\addplot[name path=umulticlass243, draw=none, forget plot] coordinates {(1,83.5787) (2,89.6304) (3,92.4051) (4,92.4178) (5,92.9327) (6,93.2113) (7,93.1988) (8,93.0468) (9,94.2428) (10,94.2502)};
+\addplot[name path=lmulticlass243, draw=none, forget plot] coordinates {(1,79.3264) (2,87.1294) (3,87.8183) (4,89.7051) (5,90.8661) (6,89.4703) (7,89.2593) (8,90.0817) (9,91.0086) (10,91.1129)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=umulticlass243 and lmulticlass243];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,81.4525) (2,88.3799) (3,90.1117) (4,91.0615) (5,91.8994) (6,91.3408) (7,91.2291) (8,91.5642) (9,92.6257) (10,92.6816)};
+\end{groupplot}
+\end{tikzpicture}

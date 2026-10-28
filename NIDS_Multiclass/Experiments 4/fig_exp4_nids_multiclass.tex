@@ -1,0 +1,95 @@
+% Exp. 4 (nids_multiclass datasets): validation accuracy per merging step (mean +- std over runs and merging methods)
+% Needs \usepgfplotslibrary{groupplots,fillbetween} and \usetikzlibrary{calc}
+\definecolor{ord41}{HTML}{3B5BDB}
+\definecolor{ord42}{HTML}{2F9E44}
+\definecolor{ord43}{HTML}{F03E3E}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 2, horizontal sep=1.05cm, vertical sep=1.25cm},
+  scale only axis, width=2.8cm, height=1.6cm,
+  title style={font=\small\bfseries, align=center, yshift=-0.5ex},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  grid=major, grid style={black!10}, tick align=outside,
+  legend style={font=\small, draw=black!30, legend columns=3,
+                /tikz/every even column/.append style={column sep=0.25cm}},
+]
+\nextgroupplot[title={KDD99}, xmin=1, xmax=3, xtick={1,2,3}, ylabel={Accuracy (\%)}]
+\addplot[name path=unids_multiclass041, draw=none, forget plot] coordinates {(1,75.0589) (2,88.7639) (3,88.8631)};
+\addplot[name path=lnids_multiclass041, draw=none, forget plot] coordinates {(1,73.9191) (2,72.4325) (3,72.7549)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass041 and lnids_multiclass041];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,74.4890) (2,80.5982) (3,80.8090)};
+\addplot[name path=unids_multiclass042, draw=none, forget plot] coordinates {(1,75.0589) (2,88.7639) (3,88.8631)};
+\addplot[name path=lnids_multiclass042, draw=none, forget plot] coordinates {(1,73.9191) (2,72.4325) (3,72.7549)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass042 and lnids_multiclass042];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,74.4890) (2,80.5982) (3,80.8090)};
+\addplot[name path=unids_multiclass043, draw=none, forget plot] coordinates {(1,40.8689) (2,88.7639) (3,88.8631)};
+\addplot[name path=lnids_multiclass043, draw=none, forget plot] coordinates {(1,40.3587) (2,72.4325) (3,72.7549)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass043 and lnids_multiclass043];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,40.6138) (2,80.5982) (3,80.8090)};
+\nextgroupplot[title={NSL-KDD}, xmin=1, xmax=3, xtick={1,2,3}]
+\addplot[name path=unids_multiclass141, draw=none, forget plot] coordinates {(1,91.8639) (2,92.1504) (3,94.9283)};
+\addplot[name path=lnids_multiclass141, draw=none, forget plot] coordinates {(1,91.0137) (2,92.0872) (3,92.4576)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass141 and lnids_multiclass141];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,91.4388) (2,92.1188) (3,93.6930)};
+\addplot[name path=unids_multiclass142, draw=none, forget plot] coordinates {(1,51.2828) (2,92.1504) (3,93.3911)};
+\addplot[name path=lnids_multiclass142, draw=none, forget plot] coordinates {(1,41.5462) (2,92.0872) (3,92.2543)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass142 and lnids_multiclass142];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,46.4145) (2,92.1188) (3,92.8227)};
+\addplot[name path=unids_multiclass143, draw=none, forget plot] coordinates {(1,91.8639) (2,92.1504) (3,93.3911)};
+\addplot[name path=lnids_multiclass143, draw=none, forget plot] coordinates {(1,91.0137) (2,92.0872) (3,92.2543)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass143 and lnids_multiclass143];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,91.4388) (2,92.1188) (3,92.8227)};
+\nextgroupplot[title={UNSW-NB15}, xmin=1, xmax=6, xtick={1,2,3,4,5,6}]
+\addplot[name path=unids_multiclass241, draw=none, forget plot] coordinates {(1,62.4567) (2,62.6943) (3,63.4420) (4,72.6050) (5,72.7909) (6,72.9723)};
+\addplot[name path=lnids_multiclass241, draw=none, forget plot] coordinates {(1,62.3030) (2,62.4533) (3,62.7342) (4,61.8094) (5,61.7661) (6,61.7023)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass241 and lnids_multiclass241];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,62.3799) (2,62.5738) (3,63.0881) (4,67.2072) (5,67.2785) (6,67.3373)};
+\addplot[name path=unids_multiclass242, draw=none, forget plot] coordinates {(1,50.3831) (2,60.7271) (3,65.0247) (4,69.1868) (5,62.6943) (6,62.7166)};
+\addplot[name path=lnids_multiclass242, draw=none, forget plot] coordinates {(1,49.5068) (2,58.1192) (3,61.1089) (4,62.5149) (5,62.4533) (6,62.4811)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass242 and lnids_multiclass242];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,49.9449) (2,59.4232) (3,63.0668) (4,65.8509) (5,62.5738) (6,62.5988)};
+\addplot[name path=unids_multiclass243, draw=none, forget plot] coordinates {(1,32.2015) (2,60.3524) (3,64.2663) (4,67.8660) (5,62.6943) (6,71.8852)};
+\addplot[name path=lnids_multiclass243, draw=none, forget plot] coordinates {(1,32.0628) (2,57.4679) (3,62.0325) (4,64.9819) (5,62.4533) (6,61.3030)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass243 and lnids_multiclass243];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,32.1321) (2,58.9102) (3,63.1494) (4,66.4239) (5,62.5738) (6,66.5941)};
+\nextgroupplot[title={CIC-IDS-2017}, xmin=1, xmax=14, xtick={1,5,10}, ylabel={Accuracy (\%)}, xlabel={Client merging step}]
+\addplot[name path=unids_multiclass341, draw=none, forget plot] coordinates {(1,53.1276) (2,97.0390) (3,98.6160) (4,98.5319) (5,98.4431) (6,98.4573) (7,98.4573) (8,98.4551) (9,98.4414) (10,98.4414) (11,98.4421) (12,98.4410) (13,98.4417) (14,98.4421)};
+\addplot[name path=lnids_multiclass341, draw=none, forget plot] coordinates {(1,53.1276) (2,96.3502) (3,98.0137) (4,97.6716) (5,97.4187) (6,97.4906) (7,97.4906) (8,97.4908) (9,97.7525) (10,97.7522) (11,97.7520) (12,97.7480) (13,97.7482) (14,97.7483)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass341 and lnids_multiclass341];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,53.1276) (2,96.6946) (3,98.3148) (4,98.1018) (5,97.9309) (6,97.9740) (7,97.9740) (8,97.9730) (9,98.0970) (10,98.0968) (11,98.0970) (12,98.0945) (13,98.0950) (14,98.0952)};
+\addplot[name path=unids_multiclass342, draw=none, forget plot] coordinates {(1,91.4409) (2,97.0390) (3,98.2053) (4,98.4660) (5,98.4154) (6,98.4136) (7,98.4878) (8,98.5424) (9,98.5078) (10,98.4886) (11,98.4912) (12,98.4912) (13,98.5023) (14,98.4987)};
+\addplot[name path=lnids_multiclass342, draw=none, forget plot] coordinates {(1,89.1516) (2,96.3502) (3,97.7481) (4,97.8330) (5,97.8796) (6,97.9074) (7,97.9129) (8,97.9497) (9,97.9224) (10,97.9160) (11,97.9160) (12,97.9160) (13,97.9193) (14,97.9431)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass342 and lnids_multiclass342];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,90.2963) (2,96.6946) (3,97.9767) (4,98.1495) (5,98.1475) (6,98.1605) (7,98.2004) (8,98.2460) (9,98.2151) (10,98.2023) (11,98.2036) (12,98.2036) (13,98.2108) (14,98.2209)};
+\addplot[name path=unids_multiclass343, draw=none, forget plot] coordinates {(1,74.3063) (2,74.3534) (3,74.3536) (4,74.3536) (5,74.4585) (6,74.3570) (7,74.5957) (8,74.3535) (9,74.3772) (10,97.0390) (11,98.4882) (12,98.3246) (13,98.3326) (14,98.4357)};
+\addplot[name path=lnids_multiclass343, draw=none, forget plot] coordinates {(1,74.3063) (2,72.5226) (3,72.5226) (4,72.5226) (5,73.2117) (6,72.4598) (7,73.5033) (8,72.5134) (9,71.8020) (10,96.3502) (11,97.9600) (12,97.4090) (13,97.4388) (14,97.4558)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass343 and lnids_multiclass343];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,74.3063) (2,73.4380) (3,73.4381) (4,73.4381) (5,73.8351) (6,73.4084) (7,74.0495) (8,73.4334) (9,73.0896) (10,96.6946) (11,98.2241) (12,97.8668) (13,97.8857) (14,97.9457)};
+\nextgroupplot[title={Westermo}, xmin=1, xmax=3, xtick={1,2,3}, xlabel={Client merging step}]
+\addplot[name path=unids_multiclass441, draw=none, forget plot] coordinates {(1,85.3423) (2,85.7289) (3,87.1813)};
+\addplot[name path=lnids_multiclass441, draw=none, forget plot] coordinates {(1,85.2230) (2,84.5732) (3,85.6121)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass441 and lnids_multiclass441];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,85.2826) (2,85.1511) (3,86.3967)};
+\addplot[name path=unids_multiclass442, draw=none, forget plot] coordinates {(1,80.6170) (2,84.8046) (3,86.7210)};
+\addplot[name path=lnids_multiclass442, draw=none, forget plot] coordinates {(1,80.3696) (2,84.3177) (3,85.6655)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass442 and lnids_multiclass442];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,80.4933) (2,84.5612) (3,86.1932)};
+\addplot[name path=unids_multiclass443, draw=none, forget plot] coordinates {(1,80.6170) (2,85.7289) (3,87.1813)};
+\addplot[name path=lnids_multiclass443, draw=none, forget plot] coordinates {(1,80.3696) (2,84.5732) (3,85.6121)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass443 and lnids_multiclass443];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,80.4933) (2,85.1511) (3,86.3967)};
+\nextgroupplot[title={5G-NIDD}, xmin=1, xmax=3, xtick={1,2,3}, xlabel={Client merging step}]
+\addplot[name path=unids_multiclass541, draw=none, forget plot] coordinates {(1,74.5274) (2,76.4236) (3,76.4236)};
+\addplot[name path=lnids_multiclass541, draw=none, forget plot] coordinates {(1,74.5065) (2,76.4006) (3,76.4007)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass541 and lnids_multiclass541];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,74.5170) (2,76.4121) (3,76.4122)};
+\addplot[name path=unids_multiclass542, draw=none, forget plot] coordinates {(1,37.5578) (2,76.4236) (3,76.4236)};
+\addplot[name path=lnids_multiclass542, draw=none, forget plot] coordinates {(1,37.5501) (2,76.4006) (3,76.4007)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass542 and lnids_multiclass542];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,37.5539) (2,76.4121) (3,76.4122)};
+\addplot[name path=unids_multiclass543, draw=none, forget plot] coordinates {(1,37.5578) (2,38.5559) (3,76.4236)};
+\addplot[name path=lnids_multiclass543, draw=none, forget plot] coordinates {(1,37.5501) (2,37.9539) (3,76.4006)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=unids_multiclass543 and lnids_multiclass543];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,37.5539) (2,38.2549) (3,76.4121)};
+\end{groupplot}
+\end{tikzpicture}
