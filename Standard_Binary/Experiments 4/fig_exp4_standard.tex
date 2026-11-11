@@ -1,0 +1,56 @@
+% Exp. 4 (standard datasets): validation accuracy per merging step (mean +- std over runs and merging methods)
+% Needs \usepgfplotslibrary{groupplots,fillbetween} and \usetikzlibrary{calc}
+\definecolor{ord41}{HTML}{3B5BDB}
+\definecolor{ord42}{HTML}{2F9E44}
+\definecolor{ord43}{HTML}{F03E3E}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=1.05cm, vertical sep=1.8cm},
+  scale only axis, width=2.8cm, height=1.6cm,
+  title style={font=\small\bfseries, align=center, yshift=-0.5ex},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  grid=major, grid style={black!10}, tick align=outside,
+  legend style={font=\small, draw=black!30, legend columns=3,
+                /tikz/every even column/.append style={column sep=0.25cm}},
+]
+\nextgroupplot[title={Breast Cancer\\($K$ = 3)}, xmin=1, xmax=3, xtick={1,2,3}, ylabel={Accuracy (\%)}, xlabel={Client merging step}]
+\addplot[name path=ustandard041, draw=none, forget plot] coordinates {(1,95.7328) (2,99.8261) (3,100.1833)};
+\addplot[name path=lstandard041, draw=none, forget plot] coordinates {(1,94.2672) (2,98.0310) (3,98.3882)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard041 and lstandard041];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,95.0000) (2,98.9286) (3,99.2857)};
+\addplot[name path=ustandard042, draw=none, forget plot] coordinates {(1,95.7328) (2,99.8261) (3,100.1833)};
+\addplot[name path=lstandard042, draw=none, forget plot] coordinates {(1,94.2672) (2,98.0310) (3,98.3882)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard042 and lstandard042];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,95.0000) (2,98.9286) (3,99.2857)};
+\addplot[name path=ustandard043, draw=none, forget plot] coordinates {(1,92.1614) (2,99.8261) (3,100.1833)};
+\addplot[name path=lstandard043, draw=none, forget plot] coordinates {(1,90.6957) (2,98.0310) (3,98.3882)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard043 and lstandard043];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,91.4286) (2,98.9286) (3,99.2857)};
+\nextgroupplot[title={Spambase\\($K$ = 10)}, xmin=1, xmax=10, xtick={2,4,6,8,10}, xlabel={Client merging step}]
+\addplot[name path=ustandard141, draw=none, forget plot] coordinates {(1,93.8673) (2,94.4879) (3,95.7182) (4,95.2265) (5,95.4121) (6,95.4032) (7,95.3773) (8,95.5616) (9,95.4925) (10,95.6752)};
+\addplot[name path=lstandard141, draw=none, forget plot] coordinates {(1,93.0023) (2,93.7295) (3,94.6731) (4,94.2083) (5,94.8053) (6,94.4664) (7,94.8401) (8,94.9167) (9,94.9858) (10,94.9770)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard141 and lstandard141];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,93.4348) (2,94.1087) (3,95.1957) (4,94.7174) (5,95.1087) (6,94.9348) (7,95.1087) (8,95.2391) (9,95.2391) (10,95.3261)};
+\addplot[name path=ustandard142, draw=none, forget plot] coordinates {(1,91.1316) (2,94.2188) (3,94.5879) (4,94.4879) (5,94.6565) (6,95.7895) (7,95.2265) (8,95.4121) (9,95.4032) (10,95.3773)};
+\addplot[name path=lstandard142, draw=none, forget plot] coordinates {(1,90.6945) (2,92.2159) (3,93.1078) (4,93.7295) (5,93.9087) (6,94.6018) (7,94.2083) (8,94.8053) (9,94.4664) (10,94.8401)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard142 and lstandard142];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,90.9130) (2,93.2174) (3,93.8478) (4,94.1087) (5,94.2826) (6,95.1957) (7,94.7174) (8,95.1087) (9,94.9348) (10,95.1087)};
+\addplot[name path=ustandard143, draw=none, forget plot] coordinates {(1,91.1316) (2,94.3359) (3,95.6370) (4,95.6708) (5,95.3761) (6,95.5353) (7,95.7868) (8,95.7493) (9,94.8980) (10,95.1829)};
+\addplot[name path=lstandard143, draw=none, forget plot] coordinates {(1,90.6945) (2,93.0989) (3,94.1021) (4,93.9379) (5,94.3195) (6,94.6387) (7,94.7350) (8,94.4681) (9,93.8847) (10,94.4692)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard143 and lstandard143];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,90.9130) (2,93.7174) (3,94.8696) (4,94.8043) (5,94.8478) (6,95.0870) (7,95.2609) (8,95.1087) (9,94.3913) (10,94.8261)};
+\nextgroupplot[title={Adult\\($K$ = 20)}, xmin=1, xmax=20, xtick={1,5,10,15,20}, xlabel={Client merging step}]
+\addplot[name path=ustandard241, draw=none, forget plot] coordinates {(1,84.1370) (2,85.5526) (3,85.8433) (4,85.9090) (5,86.1782) (6,86.3141) (7,86.4176) (8,86.6133) (9,86.4019) (10,86.4839) (11,86.6488) (12,86.6407) (13,86.6313) (14,86.7092) (15,86.7626) (16,86.9920) (17,86.9772) (18,86.8540) (19,86.7939) (20,86.9069)};
+\addplot[name path=lstandard241, draw=none, forget plot] coordinates {(1,83.5780) (2,84.9019) (3,85.3975) (4,85.4137) (5,85.7259) (6,85.7088) (7,85.9780) (8,85.7373) (9,85.5432) (10,85.8790) (11,86.2299) (12,86.3036) (13,86.2762) (14,86.3825) (15,86.3373) (16,86.2308) (17,86.4626) (18,86.2828) (19,86.3674) (20,86.3977)};
+\addplot[ord41, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard241 and lstandard241];
+\addplot[ord41, line width=0.8pt, no markers] coordinates {(1,83.8575) (2,85.2273) (3,85.6204) (4,85.6613) (5,85.9521) (6,86.0115) (7,86.1978) (8,86.1753) (9,85.9726) (10,86.1814) (11,86.4394) (12,86.4722) (13,86.4537) (14,86.5459) (15,86.5500) (16,86.6114) (17,86.7199) (18,86.5684) (19,86.5807) (20,86.6523)};
+\addplot[name path=ustandard242, draw=none, forget plot] coordinates {(1,83.8154) (2,85.1370) (3,85.7026) (4,86.3436) (5,86.0804) (6,86.0389) (7,86.4366) (8,86.4583) (9,86.5294) (10,86.7661) (11,86.7140) (12,86.6589) (13,86.7213) (14,86.6686) (15,86.7229) (16,86.8449) (17,86.7868) (18,86.7792) (19,86.8128) (20,86.7433)};
+\addplot[name path=lstandard242, draw=none, forget plot] coordinates {(1,83.5884) (2,84.3798) (3,85.1573) (4,85.4828) (5,85.2259) (6,85.4598) (7,85.7747) (8,85.6752) (9,86.1610) (10,86.1291) (11,85.8945) (12,86.1257) (13,86.2762) (14,86.4477) (15,86.3893) (16,86.5171) (17,86.5219) (18,86.4641) (19,86.3198) (20,86.2419)};
+\addplot[ord42, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard242 and lstandard242];
+\addplot[ord42, line width=0.8pt, no markers] coordinates {(1,83.7019) (2,84.7584) (3,85.4300) (4,85.9132) (5,85.6532) (6,85.7494) (7,86.1057) (8,86.0667) (9,86.3452) (10,86.4476) (11,86.3043) (12,86.3923) (13,86.4988) (14,86.5581) (15,86.5561) (16,86.6810) (17,86.6544) (18,86.6216) (19,86.5663) (20,86.4926)};
+\addplot[name path=ustandard243, draw=none, forget plot] coordinates {(1,84.1200) (2,85.6986) (3,86.1758) (4,86.1697) (5,86.2805) (6,86.5072) (7,86.5066) (8,86.5962) (9,86.7365) (10,86.7334) (11,86.6065) (12,86.8035) (13,86.9243) (14,86.8689) (15,86.9906) (16,86.9230) (17,86.9234) (18,86.6927) (19,86.8968) (20,86.9952)};
+\addplot[name path=lstandard243, draw=none, forget plot] coordinates {(1,83.5868) (2,84.8911) (3,85.4172) (4,85.5339) (5,85.4599) (6,85.7614) (7,85.6924) (8,86.0778) (9,85.6796) (10,85.9898) (11,86.1126) (12,86.2924) (13,86.1675) (14,86.3211) (15,86.4369) (16,86.5004) (17,86.1888) (18,85.9814) (19,86.2482) (20,86.1293)};
+\addplot[ord43, fill opacity=0.2, draw=none, forget plot] fill between[of=ustandard243 and lstandard243];
+\addplot[ord43, line width=0.8pt, no markers] coordinates {(1,83.8534) (2,85.2948) (3,85.7965) (4,85.8518) (5,85.8702) (6,86.1343) (7,86.0995) (8,86.3370) (9,86.2080) (10,86.3616) (11,86.3595) (12,86.5479) (13,86.5459) (14,86.5950) (15,86.7138) (16,86.7117) (17,86.5561) (18,86.3370) (19,86.5725) (20,86.5622)};
+\end{groupplot}
+\end{tikzpicture}
