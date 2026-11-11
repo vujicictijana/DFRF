@@ -1,0 +1,4 @@
+dataset,num_trees,criterion,ensemble_method,val_acc,test_acc,test_acc_std,test_f1,test_f1_std
+breast_cancer,85,entropy,SV,98.2143,93.2174,0.7275,93.1785,0.7318
+spambase,91,entropy,SV,96.087,95.114,0.0768,95.1046,0.0751
+adult,45,entropy,WV,84.8935,84.6105,0.1125,83.7674,0.1241
