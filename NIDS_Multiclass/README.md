@@ -1,6 +1,6 @@
 # DFRF – NIDS experiments, multiclass (attack classification)
 
-The same four experiments as in `../NIDS`, on the same six intrusion detection datasets and with the same clients (protocol, service, …), but with a **multiclass** target: normal traffic and every attack type are separate classes. `../NIDS` is the binary variant (normal vs. attack). It uses the same `RandomForest.py`.
+The four experiments of the paper on the six NIDS datasets, with the same peers (called *clients* in the code; defined by protocol, service, …) as in `../NIDS`, but with a **multiclass** target: normal traffic and every attack type are separate classes. `../NIDS` is the binary variant (normal vs. attack). `RandomForest.py` is the same as in the root folder.
 
 ## Data
 
@@ -41,14 +41,15 @@ As in `../NIDS`: every notebook loops over all datasets, Experiments 2–4 read 
 
 - **Number of classes:** every RF uses the number of classes of the whole dataset, also when a client has no instances of some attack types.
 - **Missing classes:** a client often has no instances of some attack types in its validation part, so the accuracy of that class would be 0/0. `common.py` gives such a class the overall accuracy instead (a neutral value), so the WV weights and the WA measure stay defined. `RandomForest.py` is not changed: `common.py` replaces `RandomForest.Statistics` with this version.
-- **Measures:** all decisions use accuracy, as in `../NIDS`. The F1 is the weighted F1 over all classes.
+- **Measures:** all decisions use the accuracy on the common validation set, as in `../NIDS`. The F1 is the weighted F1 over all classes.
+- **Experiment 3:** `Experiments 3/summary_validation.csv` selects the number of trees on the validation set, as in DFRF (the FRF results in the paper); `summary.csv` reports the best number of trees on the test set (an upper bound).
 - **Ordering 4.2:** the clients are ordered by their share of attacks (all attack types together), the same as in `../NIDS`.
 
 ## Files
 
 ```
 ├── common.py                         # Settings, datasets, multiclass target, helper functions
-├── RandomForest.py                   # Same as in the other folders (unchanged)
+├── RandomForest.py                   # Same as in the root folder
 ├── DataPreparation.ipynb             # Multiclass target, split and clients → data/ (+ classes_table.csv, clients_table.csv)
 ├── Experiment1.ipynb                 # Exp. 1 – RF hyper-parameter selection (centralised)
 ├── Experiment1_CreateResults.ipynb   #   → Experiments 1/best_params.csv (used by Exp. 2–4)
@@ -62,4 +63,4 @@ As in `../NIDS`: every notebook loops over all datasets, Experiments 2–4 read 
 
 ## Requirements
 
-Same as the other experiments: `numpy pandas scikit-learn matplotlib pyenchant jupyter`.
+`numpy pandas scikit-learn matplotlib jupyter` (see the README in the root folder).

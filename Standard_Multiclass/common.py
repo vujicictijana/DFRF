@@ -41,7 +41,7 @@ EXP_DIR = {
 # clients: list of K values (number of clients) to test
 #
 # Clients are created by a random, equal and stratified split (IID),
-# the same way as for the binary datasets in ../Synthetic_Toy.
+# the same way as for the binary datasets in ../Standard_Binary.
 
 DATASETS = {
     "iris": {            # 150 instances, 4 features, 3 classes
@@ -211,9 +211,10 @@ def merge_order(RFs, method):
 
 def merged_curve(RFs, method, test_predictions, target, num_classes):
     """
-    Test accuracy and weighted F1 (both in %) of the global RF for every
-    size of the given method.
-    test_predictions[c][t] = predictions of tree t of client c on the test set.
+    Accuracy and weighted F1 (both in %) of the global RF for every
+    size of the given method, on the data whose labels are `target`
+    (the test set, or the common validation set to select the number of trees).
+    test_predictions[c][t] = predictions of tree t of client c on that data.
     Returns a list of (num_trees, accuracy, f1).
     """
     ensemble_method = RFs[0].ensemble_method

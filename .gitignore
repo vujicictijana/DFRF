@@ -3,5 +3,5 @@
 __pycache__/
 .ipynb_checkpoints/
 
-# Experiment outputs in this folder (Synthetic_Toy/ and NIDS/ have their own rules)
+# Experiment outputs (every experiment folder has its own rules)
 /Experiments*/

@@ -7,7 +7,10 @@ import math
 import numpy as np
 import time
 import heapq
-import enchant
+try:
+    import enchant          # only needed by the experimental mergeMethod5 (not used in the experiments)
+except ImportError:
+    enchant = None
 from sklearn.metrics import precision_score, recall_score, f1_score
 import copy
 

@@ -125,7 +125,7 @@ def configurations(datasets=None):
     List of (dataset, K) pairs. In the NIDS experiments the clients are
     defined by a feature of the data, so there is one configuration per
     dataset and K is None (kept so the code is the same as for the
-    synthetic / toy experiments).
+    standard and synthetic datasets).
     """
     if datasets is None:
         datasets = list(DATASETS)
@@ -331,9 +331,10 @@ def merge_order(RFs, method):
 
 def merged_curve(RFs, method, test_predictions, target, num_classes):
     """
-    Test accuracy and weighted F1 (both in %) of the global RF for every
-    size of the given method.
-    test_predictions[c][t] = predictions of tree t of client c on the test set.
+    Accuracy and weighted F1 (both in %) of the global RF for every
+    size of the given method, on the data whose labels are `target`
+    (the test set, or the common validation set to select the number of trees).
+    test_predictions[c][t] = predictions of tree t of client c on that data.
     Returns a list of (num_trees, accuracy, f1).
     """
     ensemble_method = RFs[0].ensemble_method

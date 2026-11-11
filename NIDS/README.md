@@ -1,6 +1,6 @@
-# DFRF – experiments on network intrusion detection (NIDS) datasets
+# DFRF – experiments on the NIDS datasets (binary)
 
-The four experiments for attack detection (normal vs. attack) on the six NIDS datasets, in the same format as `../Synthetic_Toy`. Every notebook loops over all datasets, Experiments 2–4 read the RF parameters automatically, and finished runs are skipped. Uses the same `RandomForest.py`.
+The four experiments of the paper on the six network intrusion detection (NIDS) datasets, for attack detection (normal vs. attack). The peers (called *clients* in the code) are defined by the value of a network feature, so their data distributions are different (non-IID). `../NIDS_Multiclass` contains the same experiments with a multiclass target. `RandomForest.py` is the same as in the root folder.
 
 ## Datasets and clients
 
@@ -13,66 +13,57 @@ The four experiments for attack detection (normal vs. attack) on the six NIDS da
 | `westermo` | network segment | 3 |
 | `5G-NIDD` | protocol | 3 |
 
-The pre-processed data is in `data/<dataset>_subsets.pbz2`, created by the pre-processing notebooks in `data/` (run them from that folder; the raw CSV files go to `data/folder_with_raw_data/`). Datasets and settings are in `common.py`.
+The pre-processing notebooks are in `data/` (`KDD.ipynb`, `NSL-KDD.ipynb`, …; run them from that folder, with the raw CSV files in `data/folder_with_raw_data/`). They create `data/<dataset>_subsets.pbz2`, the input of the experiments. These files are included for all datasets except CIC-IDS-2017, which is over GitHub's 100 MB limit (create it with `data/CIC-IDS-2017.ipynb`). Datasets and settings are in `common.py`.
 
 ## Files
 
 ```
-├── data/                             # Pre-processing notebooks (KDD.ipynb, …), <dataset>_subsets.pbz2,
-│                                     #   and the fixed split and clients (<dataset>_split / _clients.pbz2)
+├── data/                             # Pre-processing notebooks, <dataset>_subsets.pbz2,
+│                                     #   and the fixed split and clients (<dataset>_split / _clients.pbz2, created by DataPreparation)
 ├── common.py                         # Settings (datasets, runs, paths) and helper functions
-├── RandomForest.py                   # Same as in the IDS experiments (unchanged)
-├── ImportPreviousResults.ipynb       # One-time import of the earlier results from ../../RF_FL-main
-├── DataPreparation.ipynb             # Fixed 70/10/20 split + clients → data/ (not needed after the import)
-├── Experiment1.ipynb                 # Exp. 1 – RF hyper-parameter selection (centralised)
+├── RandomForest.py                   # Same as in the root folder
+├── DataPreparation.ipynb             # Fixed 70 / 10 / 20 % split + clients → data/
+├── Experiment1.ipynb                 # Exp. 1 – centralized RF (CRF): selection of the RF configuration
 ├── Experiment1_CreateResults.ipynb   #   → Experiments 1/best_params.csv (used by Exp. 2–4)
-├── Experiment2.ipynb                 # Exp. 2 – independent RF per client
+├── Experiment2.ipynb                 # Exp. 2 – local RFs (LRF): an independent RF per client
 ├── Experiment2_CreateResults.ipynb
-├── Experiment3.ipynb                 # Exp. 3 – global RF, 4 merging methods
+├── Experiment3.ipynb                 # Exp. 3 – centralized federated RF (FRF): 4 aggregation methods
 ├── Experiment3_CreateResults.ipynb
-├── Experiment4.ipynb                 # Exp. 4 – decentralised (sequential) merging
-└── Experiment4_CreateResults.ipynb
+├── Experiment4.ipynb                 # Exp. 4 – decentralized federated RF (DFRF): sequential aggregation
+├── Experiment4_CreateResults.ipynb
+└── ImportPreviousResults.ipynb       # Only used once, to convert the results of the earlier version of the code (not needed)
 ```
 
 ## How to run
 
-Run the notebooks **from this folder, in this order**.
+Run the notebooks **from this folder, in this order**:
 
-### Reusing the earlier results (recommended)
+`DataPreparation` → `Experiment1` → `Experiment1_CreateResults` → `Experiment2` → `Experiment2_CreateResults` → `Experiment3` → `Experiment3_CreateResults` → `Experiment4` → `Experiment4_CreateResults`.
 
-1. **`ImportPreviousResults`**: imports the split, Experiment 1, Experiment 2 and Experiment 4 from `RF_FL-main` (expected next to `RF_FL`; otherwise set `OLD_DIR`). Experiment 1 reads all the old RF models (about 17 GB), so this takes a few hours. It can be stopped and started again.
-2. `Experiment1_CreateResults`
-3. `Experiment2_CreateResults`. `Experiment2` itself has nothing left to do, because all runs are imported.
-4. **`Experiment3`**, then `Experiment3_CreateResults`. Experiment 3 is not imported, because the old results have no F1 and come in two formats. Re-running it uses the imported Experiment 2 models, so it gives the same accuracies plus F1, and all 5 runs for CIC-IDS-2017 instead of 4.
-5. `Experiment4_CreateResults`. `Experiment4` has nothing left to do, because all runs are imported.
-
-### Running from scratch
-
-`DataPreparation` → `Experiment1` → `Experiment1_CreateResults` → `Experiment2` → … → `Experiment4_CreateResults`.
-
-Notes:
 - **Running only some datasets:** change `datasets = list(C.DATASETS)` at the top of a notebook.
 - **Stopping and restarting:** every run is saved as soon as it finishes, and finished runs are skipped.
-- **No files to move:** outputs go directly to `Experiments N/<dataset>/`.
+- **Outputs** go directly to `Experiments N/<dataset>/`. Only the summaries and plots are uploaded to the repository (see `.gitignore`).
+- **Running time:** CIC-IDS-2017 and 5G-NIDD are by far the largest datasets and take the longest in every experiment.
 
-## What was checked
+`ImportPreviousResults` converted the split, Experiment 1 and Experiment 2 of the earlier version of the code (`RF_FL-main`) into this format, so that they did not have to be run again. It was checked that the converted split is identical to the one created by `DataPreparation`, and that re-running the experiments gives identical results. It is not needed to reproduce the results.
 
-The import and the notebooks were tested on the real results of KDD, NSL-KDD and Westermo:
-- **Split:** the imported split and the one from `DataPreparation` are identical.
-- **Experiment 1:** the imported results give the same best parameters and accuracies as `Experiments 1/results/output_<ds>_AD.txt`.
-- **Experiment 3:** the accuracies are identical to the old results for every method, run and number of trees (600 values for KDD).
-- **Experiment 4:** re-running gives step-by-step identical results to the imported ones.
+## Experiments
 
-## Accuracy and F1
+| Exp. | What it does | Main output |
+|---|---|---|
+| 1 | Centralized RF: {gini, entropy} × {SV, WV} × 1, 3, …, 99 trees, 5 runs | `Experiments 1/best_params.csv`, `summary.csv` |
+| 2 | One RF per client, tested on the client's own test data (2.1) and on the whole test set (2.2) | `Experiments 2/summary.csv` |
+| 3 | Client RFs merged with `A_All`, `WA_All`, `A`, `WA` (= `mergeMethod1–4`), for every number of trees, evaluated on the validation and on the test set | `Experiments 3/summary_validation.csv`, `summary.csv` |
+| 4 | `FederatedLearning.decentralized` with orderings 4.1 (size), 4.2 (share of attacks) and 4.3 (random) | `Experiments 4/summary.csv`, accuracy per merging step |
 
-All decisions use accuracy, as in the IDS experiments: parameter selection, tree ordering (A / WA), the best number of trees, and the Exp. 4 tree selection. The weighted F1 (as `Statistics.f1` in `RandomForest.py`) is reported next to accuracy.
+**Validation set and measures.** All decisions use the accuracy on the common validation set: the configuration in Exp. 1, the ranking of the trees (A / WA) and the WV weights in Exp. 3 and 4, and the number of trees in Exp. 3 and 4. The weighted F1 (as `Statistics.f1` in `RandomForest.py`) is reported next to accuracy.
 
-**Experiment 4:** the imported results have no F1, so `Experiments 4/summary.csv` shows it as empty for them. To get F1 for a dataset, delete `Experiments 4/<dataset>` and run `Experiment4` again. The accuracies come out identical. NSL-KDD with one ordering took about 2 minutes; the large datasets (CIC-IDS-2017, 5G-NIDD) take much longer.
+**Experiment 3.** `summary_validation.csv` selects, in every run, the number of trees with the highest validation accuracy (the same as DFRF; these are the FRF results in the paper). `summary.csv` reports the number of trees with the highest mean test accuracy (an upper bound).
 
-**Parameter ties:** if several combinations have the same validation accuracy, `Experiment1_CreateResults` takes the one with the fewest trees. This reproduces the parameters used before, for example 15 trees, gini, WV for KDD. `Experiment2` checks that existing models match `best_params.csv`.
+**Parameter ties:** if several configurations have the same validation accuracy, `Experiment1_CreateResults` takes the one with the fewest trees.
 
-**Standard deviations** are sample std (pandas, `ddof=1`). The earlier IDS summaries used `np.std` (`ddof=0`), so the ± values are slightly larger than in the old `output_*.txt` files. The means are the same.
+**Standard deviations** are sample standard deviations (pandas, `ddof=1`).
 
 ## Requirements
 
-Same as the IDS experiments: `numpy pandas scikit-learn matplotlib pyenchant jupyter`.
+`numpy pandas scikit-learn matplotlib jupyter` (see the README in the root folder).
